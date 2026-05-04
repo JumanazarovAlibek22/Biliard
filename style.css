@@ -1,0 +1,137 @@
+ * {
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a472a 0%, #0a2a1a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', 'Roboto', sans-serif;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        .game-wrapper {
+            position: relative;
+            padding: 20px;
+            background: linear-gradient(145deg, #2c1a0e, #1a0e06);
+            border-radius: 48px;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.5), inset 0 1px 3px rgba(255,255,200,0.2);
+        }
+
+        canvas {
+            display: block;
+            margin: 0 auto;
+            border-radius: 24px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.4);
+            cursor: crosshair;
+            background: #0a5c2a;
+            width: 100%;
+            height: auto;
+        }
+
+        /* UI Panel */
+        .ui-panel {
+            position: absolute;
+            top: 35px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            padding: 0 20px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .stat-card {
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 8px 24px;
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+            border: 2px solid #ffd700;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #ffd966;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff5cc;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .power-bar-container {
+            position: absolute;
+            bottom: 100px;
+            left: 30px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 30px;
+            padding: 10px 15px;
+            backdrop-filter: blur(8px);
+            pointer-events: none;
+            z-index: 10;
+            border: 1px solid gold;
+        }
+
+        .power-label {
+            color: #ffcc66;
+            font-size: 0.7rem;
+            text-align: center;
+        }
+
+        .power-bar {
+            width: 120px;
+            height: 15px;
+            background: #333;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .power-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff4444, #ffaa00);
+            transition: width 0.02s linear;
+        }
+
+        .controls-info {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: #eedd99;
+            background: rgba(0,0,0,0.6);
+            width: fit-content;
+            margin: 0 auto;
+            padding: 6px 20px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            backdrop-filter: blur(4px);
+            pointer-events: none;
+            font-family: monospace;
+        }
+
+        @media (max-width: 700px) {
+            .stat-value { font-size: 1.2rem; }
+            .stat-card { padding: 4px 15px; }
+            .power-bar-container { bottom: 70px; left: 15px; }
+            .power-bar { width: 80px; }
+        }
